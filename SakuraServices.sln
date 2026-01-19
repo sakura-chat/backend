@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SakuraServices", "SakuraServices\SakuraServices.csproj", "{0553B242-D9CF-405F-9A77-466964B9B886}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0553B242-D9CF-405F-9A77-466964B9B886}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0553B242-D9CF-405F-9A77-466964B9B886}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0553B242-D9CF-405F-9A77-466964B9B886}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0553B242-D9CF-405F-9A77-466964B9B886}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
