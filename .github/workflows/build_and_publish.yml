@@ -1,0 +1,50 @@
+name: Build and publish API service
+on:
+  push:
+    paths: [ "SakuraServices/**", ".github/workflows/be.yml" ]
+  pull_request:
+    types: [ opened, synchronize, reopened ]
+    paths: [ "SakuraServices/**", ".github/workflows/be.yml" ]
+
+permissions:
+  packages: write
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: [ build ]
+    steps:
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Publish linux-x64 image to Docker
+        run: |
+          docker buildx build \
+          --platform linux/amd64 \
+          --tag ghcr.io/sakura-chat/backend:$(date +%Y.%m.%d) \
+          --tag ghcr.io/sakura-chat/backend:$(date +%Y.%m.%d)-$(git rev-parse --short=7 HEAD) \
+          --push \
+          -f Dockerfile \
+          .
