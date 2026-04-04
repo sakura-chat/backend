@@ -12,7 +12,6 @@ public class FcmPushController(ILogger<FcmPushController> logger, FirebaseApp fi
 	[HttpPost("/_matrix/push/v1/notify")]
 	public async Task<MatrixPushNotificationResponse> PushNotify([FromBody] MatrixPushNotification notification)
 	{
-		logger.LogInformation(JsonSerializer.Serialize(notification));
 		List<string> rejectedPushKeys = [];
 		foreach (MatrixNotificationDevice device in notification.Notification.Devices)
 		{
